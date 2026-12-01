@@ -37,7 +37,7 @@ jobs:
           go build -trimpath -ldflags "-s -w -X github.com/UDogg/DistKV/internal/version.Version=${GITHUB_REF_NAME} -X github.com/UDogg/DistKV/internal/version.Commit=${GITHUB_SHA::7}" -o dist/$name/ ./cmd/...
           cp README.md LICENSE dist/$name/
           tar -C dist -czf dist/$name.tar.gz $name
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bin-${{ matrix.goos }}-${{ matrix.goarch }}
           path: dist/*.tar.gz
@@ -52,7 +52,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo build --release --manifest-path clients/rust/Cargo.toml
       - run: tar -C clients/rust/target/release -czf distkv-top_${GITHUB_REF_NAME}_${{ runner.os }}.tar.gz distkv-top
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: top-${{ runner.os }}
           path: distkv-top_*.tar.gz
